@@ -1,0 +1,15 @@
+<h2>Ajouter un livre</h2>
+
+<form (ngSubmit)="addBook()">
+
+  <label>Titre :</label>
+  <input type="text" [(ngModel)]="newBook.title" name="title">
+
+  <label>Auteur :</label>
+  <input type="text" [(ngModel)]="newBook.author" name="author">
+
+  <label>Prix :</label>
+  <input type="number" [(ngModel)]="newBook.price" name="price">
+
+  <button type="submit">Ajouter</button>
+</form>

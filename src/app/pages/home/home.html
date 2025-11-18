@@ -1,0 +1,40 @@
+<h2>Liste des ebooks</h2>
+
+<button class="btn btn-primary" routerLink="/add">
+  Ajouter un livre
+</button>
+
+<table class="table mt-3">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Titre</th>
+      <th>Auteur</th>
+      <th>Prix</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (book of ebooks(); track book.id) {
+      <tr>
+        <td>{{ book.id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.price }} dt</td>
+
+        <td>
+          <button class="btn btn-success" [routerLink]="['/edit', book.id]">
+            Modifier
+          </button>
+          &nbsp;
+          <button class="btn btn-danger" (click)="deleteBook(book.id)">
+            Supprimer
+          </button>
+          &nbsp;
+
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
